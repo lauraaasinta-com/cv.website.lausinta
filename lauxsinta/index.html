@@ -1,0 +1,531 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sinta | Web Developer</title>
+<meta name="description" content="CV dan portofolio Sinta, Web Developer.">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --dasar:#0c1024;
+  --kartu:#141a36;
+  --garis:rgba(255,255,255,.09);
+  --teks:#eef0fb;
+  --redup:#a1a9cc;
+  --koral:#ff7a90;
+  --kuning:#ffd66b;
+  --langit:#7cc4ff;
+  --display:'Syne','Segoe UI',Arial,sans-serif;
+  --isi:'Manrope','Segoe UI',Arial,sans-serif;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+
+body{
+  font-family:var(--isi);
+  background:var(--dasar);
+  color:var(--teks);
+  line-height:1.7;
+  overflow-x:hidden;
+}
+
+a{color:inherit}
+:focus-visible{outline:3px solid var(--kuning);outline-offset:3px}
+
+/* Latar bergerak */
+.latar{position:fixed;inset:0;z-index:-1;overflow:hidden}
+.latar i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.35}
+.latar i:nth-child(1){width:46vw;height:46vw;background:var(--koral);left:-12vw;top:-10vw;animation:hanyut1 22s ease-in-out infinite alternate}
+.latar i:nth-child(2){width:40vw;height:40vw;background:var(--langit);right:-10vw;top:25vh;animation:hanyut2 26s ease-in-out infinite alternate}
+.latar i:nth-child(3){width:34vw;height:34vw;background:var(--kuning);left:25vw;bottom:-16vw;opacity:.2;animation:hanyut1 30s ease-in-out infinite alternate-reverse}
+
+@keyframes hanyut1{to{transform:translate(14vw,12vh) scale(1.2)}}
+@keyframes hanyut2{to{transform:translate(-16vw,-10vh) scale(.85)}}
+
+.bungkus{max-width:1200px;margin:0 auto;padding:28px 24px 70px}
+.atas{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+.logo{font:800 1.4rem var(--display);letter-spacing:-.03em;text-decoration:none}
+.logo b{color:var(--koral)}
+
+.menu{display:flex;gap:6px;flex-wrap:wrap}
+.menu a{
+  text-decoration:none;font-size:.9rem;color:var(--redup);
+  padding:7px 16px;border-radius:99px;border:1px solid transparent;
+  transition:color .2s,border-color .2s,background .2s;
+}
+.menu a:hover{color:var(--teks);border-color:var(--garis);background:rgba(255,255,255,.04)}
+
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:20px}
+
+.kartu{
+  position:relative;overflow:hidden;
+  background:var(--kartu);border:1px solid var(--garis);
+  border-radius:28px;padding:34px;
+  transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+  transition:transform .25s ease-out,border-color .3s;
+}
+.kartu:hover{border-color:rgba(255,255,255,.2)}
+
+.kartu::before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.09),transparent 60%);
+}
+.kartu:hover::before{opacity:1}
+.kartu>*{position:relative}
+
+.rv{
+  opacity:0;translate:0 28px;
+  transition:opacity .8s,translate .8s cubic-bezier(.2,.7,.2,1),transform .25s ease-out,border-color .3s;
+  transition-delay:var(--d,0ms),var(--d,0ms),0s,0s;
+}
+.rv.tampil{opacity:1;translate:0 0}
+
+h2{
+  font:800 1.5rem/1.1 var(--display);
+  letter-spacing:-.02em;margin-bottom:22px;
+  display:flex;align-items:center;gap:12px;
+}
+h2::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--c,var(--koral))}
+
+/* Hero */
+.hero{grid-column:span 8;display:flex;flex-direction:column;justify-content:center;min-height:460px}
+.salam{color:var(--redup);font-size:1.05rem}
+
+h1{
+  font:800 clamp(4.4rem,12vw,9rem)/.95 var(--display);
+  letter-spacing:-.05em;margin:4px 0 8px;
+  background:linear-gradient(90deg,var(--koral),var(--kuning),var(--langit),var(--koral));
+  background-size:300% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:warna 8s linear infinite;
+}
+@keyframes warna{to{background-position:-300% 0}}
+
+.sebagai{display:flex;align-items:center;gap:12px;font:700 clamp(1.3rem,2.6vw,1.8rem) var(--display)}
+.putar{height:1.3em;overflow:hidden;line-height:1.3;display:block}
+.putar span{display:block;animation:geser 9s cubic-bezier(.7,0,.2,1) infinite}
+.putar em{display:block;font-style:normal;color:var(--kuning);height:1.3em}
+
+@keyframes geser{
+  0%,28%{transform:translateY(0)}
+  33%,61%{transform:translateY(-1.3em)}
+  66%,94%{transform:translateY(-2.6em)}
+  100%{transform:translateY(-3.9em)}
+}
+
+.pengantar{margin-top:20px;max-width:46ch;color:var(--redup);font-size:1.05rem}
+.aksi{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+
+.btn{
+  font:600 .95rem var(--isi);text-decoration:none;cursor:pointer;
+  border-radius:99px;padding:13px 26px;
+  border:1.5px solid var(--teks);color:var(--teks);background:transparent;
+  transition:background .2s,color .2s,transform .15s;
+}
+.btn.isi{background:var(--teks);color:var(--dasar)}
+.btn.isi:hover{background:var(--kuning);border-color:var(--kuning)}
+.btn:not(.isi):hover{background:var(--teks);color:var(--dasar)}
+.btn:active{transform:scale(.96)}
+
+.status{display:inline-flex;align-items:center;gap:8px;font-size:.88rem;color:var(--redup)}
+.status i{
+  width:9px;height:9px;border-radius:50%;background:#59e0a0;
+  box-shadow:0 0 0 0 rgba(89,224,160,.6);animation:ping 2s infinite;
+}
+@keyframes ping{to{box-shadow:0 0 0 12px rgba(89,224,160,0)}}
+
+.bentuk{position:absolute!important;pointer-events:none}
+.b1{right:36px;top:34px;width:54px;height:54px;border:3px solid var(--langit);border-radius:50%;animation:melayang 6s ease-in-out infinite}
+.b2{right:110px;bottom:40px;width:30px;height:30px;background:var(--koral);border-radius:8px;animation:putaran 9s linear infinite}
+.b3{right:46px;bottom:110px;width:0;height:0;border-left:16px solid transparent;border-right:16px solid transparent;border-bottom:28px solid var(--kuning);animation:melayang 7s ease-in-out infinite reverse}
+@keyframes melayang{50%{transform:translateY(-16px)}}
+@keyframes putaran{to{transform:rotate(360deg)}}
+
+/* Foto profil permanen */
+.foto-k{grid-column:span 4;display:grid;place-items:center;padding:24px}
+.cincin{position:relative;width:min(100%,300px);aspect-ratio:1}
+.cincin::before{
+  content:"";position:absolute;inset:-16px;border:2px dashed var(--koral);
+  border-radius:50%;animation:putaran 30s linear infinite;opacity:.7;
+}
+.blob{
+  position:absolute;inset:0;overflow:hidden;background:#222a52;
+  border-radius:62% 38% 46% 54% / 55% 45% 55% 45%;
+  animation:wujud 9s ease-in-out infinite;
+}
+@keyframes wujud{
+  50%{border-radius:40% 60% 58% 42% / 46% 58% 42% 54%}
+}
+.blob img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* Marquee */
+.jalur{
+  grid-column:span 12;padding:18px 0;border-radius:99px;overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+}
+.lintasan{display:flex;gap:36px;width:max-content;animation:jalan 28s linear infinite}
+.jalur:hover .lintasan{animation-play-state:paused}
+.lintasan span{
+  font:700 1.5rem var(--display);white-space:nowrap;
+  display:flex;align-items:center;gap:36px;color:var(--teks);
+}
+.lintasan span::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--c)}
+@keyframes jalan{to{transform:translateX(-50%)}}
+
+/* Tentang dan pengalaman */
+.tentang{grid-column:span 5;--c:var(--koral)}
+.tentang p{color:#cfd4ee}
+.tentang p+p{margin-top:14px}
+
+.pengalaman{grid-column:span 7;--c:var(--langit)}
+.garis-waktu{position:relative;padding-left:30px;display:grid;gap:26px}
+.garis-waktu::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:var(--garis)}
+.titik{position:relative}
+.titik::before{
+  content:"";position:absolute;left:-30px;top:7px;width:16px;height:16px;
+  border-radius:50%;background:var(--dasar);border:3px solid var(--c,var(--langit));
+}
+.titik:first-child::before{animation:denyut 2.4s infinite}
+@keyframes denyut{50%{box-shadow:0 0 0 8px rgba(124,196,255,.15)}}
+.waktu{font-size:.85rem;color:var(--redup)}
+.titik h3{font:700 1.2rem/1.3 var(--display)}
+.titik .tempat{color:var(--langit);font-weight:600;font-size:.92rem}
+.titik ul{margin:8px 0 0 18px;color:#cfd4ee}
+.titik li{margin-top:3px}
+
+/* Proyek */
+.judul-proyek{grid-column:span 12;padding:6px 6px 0;background:none;border:0;border-radius:0;transform:none}
+.judul-proyek::before{display:none}
+.proyek{grid-column:span 4;padding:0;display:flex;flex-direction:column;text-decoration:none}
+.seni{height:150px;position:relative;overflow:hidden;background:var(--c)}
+.seni::before,.seni::after{content:"";position:absolute;border-radius:50%;background:rgba(12,16,36,.22)}
+.seni::before{width:130px;height:130px;left:-30px;bottom:-60px;animation:hanyutKecil 7s ease-in-out infinite alternate}
+.seni::after{width:90px;height:90px;right:30px;top:-30px;animation:hanyutKecil 9s ease-in-out infinite alternate-reverse}
+@keyframes hanyutKecil{to{transform:translate(50px,-26px) scale(1.15)}}
+.seni b{position:absolute;left:24px;top:22px;font:800 1rem var(--display);color:#14182e;z-index:1}
+.isi-proyek{padding:24px 26px 28px;flex:1;display:flex;flex-direction:column}
+.isi-proyek h3{font:700 1.3rem/1.25 var(--display);letter-spacing:-.01em;display:flex;justify-content:space-between;gap:10px}
+.isi-proyek h3 span{transition:transform .3s;color:var(--c)}
+.proyek:hover h3 span{transform:translate(4px,-4px)}
+.isi-proyek p{color:var(--redup);font-size:.95rem;margin:8px 0 14px}
+.tag{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px}
+.tag span{font-size:.76rem;padding:3px 11px;border:1px solid var(--garis);border-radius:99px;color:var(--redup)}
+
+/* Keahlian dan pendidikan */
+.skill{grid-column:span 7;--c:var(--kuning)}
+.kelompok{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.kelompok h3{font:700 .95rem var(--display);color:var(--kuning);margin-bottom:10px}
+.kelompok ul{list-style:none;display:grid;gap:6px;color:#cfd4ee;font-size:.95rem}
+.kelompok li{transition:transform .2s,color .2s;width:fit-content}
+.kelompok li:hover{transform:translateX(6px);color:#fff}
+
+.pendidikan{grid-column:span 5;--c:var(--koral)}
+.pendidikan h3{font:700 1.2rem/1.3 var(--display)}
+.pendidikan .tempat{color:var(--koral);font-weight:600;font-size:.92rem}
+.pendidikan p{color:var(--redup);margin-top:6px;font-size:.95rem}
+
+/* Kontak */
+.kontak{
+  grid-column:span 12;background:var(--kuning);color:#14182e;
+  border-color:transparent;text-align:center;padding:56px 24px;
+}
+.kontak::before{
+  background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.45),transparent 60%);
+}
+.kontak h2{
+  justify-content:center;display:block;font-size:clamp(2rem,5vw,3.6rem);
+  line-height:1.05;letter-spacing:-.04em;margin-bottom:12px;
+}
+.kontak h2::before{display:none}
+.kontak p{max-width:42ch;margin:0 auto 24px;color:#3a3510}
+.kontak .btn{background:#14182e;color:#fff;border-color:#14182e}
+.kontak .btn:hover{background:#fff;color:#14182e}
+.tautan{margin-top:22px;display:flex;justify-content:center;gap:20px;flex-wrap:wrap;font-size:.92rem}
+.tautan a{text-decoration:none;border-bottom:1.5px solid rgba(20,24,46,.4);transition:border-color .2s}
+.tautan a:hover{border-color:#14182e}
+footer{text-align:center;color:var(--redup);font-size:.85rem;margin-top:28px}
+
+/* Responsif */
+@media (max-width:960px){
+  .hero,.foto-k,.tentang,.pengalaman,.skill,.pendidikan{grid-column:span 12}
+  .proyek{grid-column:span 12}
+  .hero{min-height:0}
+  .foto-k{order:-1}
+  .cincin{width:min(70%,260px)}
+  .menu{display:none}
+}
+
+@media (max-width:560px){
+  .bungkus{padding:18px 16px 50px}
+  .kartu{padding:26px 22px;border-radius:24px}
+  .kelompok{grid-template-columns:1fr 1fr}
+  .bentuk{opacity:.5}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;translate:none}
+  .putar span{transform:none}
+}
+
+/* Cetak PDF */
+@media print{
+  body{background:#fff;color:#000}
+  .latar,.bentuk,.cincin::before,.menu,.aksi,.jalur{display:none}
+  .kartu{background:#fff;border:1px solid #ccc;transform:none;break-inside:avoid;color:#000}
+  .kartu *{color:#000!important;-webkit-text-fill-color:#000!important}
+  .rv{opacity:1;translate:none}
+  .grid{display:block}
+  .kartu{margin-bottom:12px}
+  h1{background:none}
+}
+</style>
+</head>
+
+<body>
+<div class="latar" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<div class="bungkus">
+  <div class="atas">
+    <a class="logo" href="#">sinta<b>.</b></a>
+    <nav class="menu" aria-label="Navigasi">
+      <a href="#tentang">Tentang</a>
+      <a href="#pengalaman">Pengalaman</a>
+      <a href="#proyek">Proyek</a>
+      <a href="#skill">Keahlian</a>
+      <a href="#kontak">Kontak</a>
+    </nav>
+  </div>
+
+  <main class="grid">
+
+    <header class="kartu hero rv">
+      <span class="bentuk b1"></span>
+      <span class="bentuk b2"></span>
+      <span class="bentuk b3"></span>
+
+      <p class="salam">Halo, saya</p>
+      <h1>Sinta</h1>
+
+      <div class="sebagai">
+        <span>Web</span>
+        <span class="putar" aria-label="Developer">
+          <span>
+            <em>Developer</em>
+            <em>Frontend</em>
+            <em>Fullstack</em>
+            <em>Developer</em>
+          </span>
+        </span>
+      </div>
+
+      <p class="pengantar">Saya membuat situs yang cepat, rapi, dan menyenangkan dipakai, dari ide sampai siap tayang.</p>
+
+      <div class="aksi">
+        <a class="btn isi" href="#kontak">Hubungi saya</a>
+        <button class="btn" type="button" onclick="window.print()">Unduh CV (PDF)</button>
+        <span class="status"><i></i>Terbuka untuk proyek baru</span>
+      </div>
+    </header>
+
+    <!-- Foto profil permanen -->
+    <div class="kartu foto-k rv" style="--d:120ms">
+      <div class="cincin">
+        <div class="blob">
+          <img src="profile-sinta.jpeg" alt="Foto Profil Sinta">
+        </div>
+      </div>
+    </div>
+
+    <div class="kartu jalur rv" aria-label="Teknologi yang dikuasai">
+      <div class="lintasan">
+        <span style="--c:var(--koral)">HTML</span>
+        <span style="--c:var(--kuning)">CSS</span>
+        <span style="--c:var(--langit)">JavaScript</span>
+        <span style="--c:var(--koral)">React</span>
+        <span style="--c:var(--kuning)">Node.js</span>
+        <span style="--c:var(--langit)">Laravel</span>
+        <span style="--c:var(--koral)">MySQL</span>
+        <span style="--c:var(--kuning)">Git</span>
+        <span style="--c:var(--langit)">Figma</span>
+
+        <span style="--c:var(--koral)" aria-hidden="true">HTML</span>
+        <span style="--c:var(--kuning)" aria-hidden="true">CSS</span>
+        <span style="--c:var(--langit)" aria-hidden="true">JavaScript</span>
+        <span style="--c:var(--koral)" aria-hidden="true">React</span>
+        <span style="--c:var(--kuning)" aria-hidden="true">Node.js</span>
+        <span style="--c:var(--langit)" aria-hidden="true">Laravel</span>
+        <span style="--c:var(--koral)" aria-hidden="true">MySQL</span>
+        <span style="--c:var(--kuning)" aria-hidden="true">Git</span>
+        <span style="--c:var(--langit)" aria-hidden="true">Figma</span>
+      </div>
+    </div>
+
+    <section id="tentang" class="kartu tentang rv">
+      <h2>Tentang</h2>
+      <p>Saya web developer yang senang mengubah ide menjadi situs yang berfungsi baik dan enak dilihat. Saya terbiasa mengerjakan tampilan depan sampai sisi server.</p>
+      <p>Bagi saya, situs yang baik itu cepat dibuka, nyaman di HP, dan kodenya rapi supaya mudah dirawat. Saya suka belajar hal baru dan bekerja dalam tim.</p>
+    </section>
+
+    <section id="pengalaman" class="kartu pengalaman rv" style="--d:100ms">
+      <h2>Pengalaman</h2>
+      <div class="garis-waktu">
+        <div class="titik">
+          <div class="waktu">2024 – Sekarang</div>
+          <h3>Web Developer</h3>
+          <div class="tempat">Nama Perusahaan</div>
+          <ul>
+            <li>Membangun dan merawat situs perusahaan dengan HTML, CSS, dan JavaScript.</li>
+            <li>Mengubah desain Figma menjadi halaman yang responsif.</li>
+            <li>Mempercepat waktu muat halaman dan memperbaiki tampilan di HP.</li>
+          </ul>
+        </div>
+
+        <div class="titik">
+          <div class="waktu">2022 – 2024</div>
+          <h3>Freelance Web Developer</h3>
+          <div class="tempat">Proyek mandiri</div>
+          <ul>
+            <li>Mengerjakan website untuk UMKM, toko online, dan profil usaha.</li>
+            <li>Berkomunikasi langsung dengan klien dari kebutuhan sampai peluncuran.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div id="proyek" class="kartu judul-proyek rv">
+      <h2 style="--c:var(--kuning);margin:0">Proyek pilihan</h2>
+    </div>
+
+    <a href="#" target="_blank" rel="noopener" class="kartu proyek rv" style="--c:var(--koral)">
+      <div class="seni"><b>Toko Online</b></div>
+      <div class="isi-proyek">
+        <h3>Toko Online UMKM <span>↗</span></h3>
+        <p>Situs jualan dengan katalog produk, keranjang, dan pemesanan lewat WhatsApp.</p>
+        <div class="tag"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+      </div>
+    </a>
+
+    <a href="#" target="_blank" rel="noopener" class="kartu proyek rv" style="--c:var(--langit);--d:100ms">
+      <div class="seni"><b>Dashboard</b></div>
+      <div class="isi-proyek">
+        <h3>Dashboard Admin <span>↗</span></h3>
+        <p>Panel untuk mengelola data dan melihat ringkasan dalam bentuk grafik.</p>
+        <div class="tag"><span>React</span><span>REST API</span><span>Chart</span></div>
+      </div>
+    </a>
+
+    <a href="#" target="_blank" rel="noopener" class="kartu proyek rv" style="--c:var(--kuning);--d:200ms">
+      <div class="seni"><b>Landing Page</b></div>
+      <div class="isi-proyek">
+        <h3>Landing Page Acara <span>↗</span></h3>
+        <p>Halaman pendaftaran acara dengan hitung mundur dan formulir yang mudah diisi.</p>
+        <div class="tag"><span>Tailwind</span><span>JavaScript</span></div>
+      </div>
+    </a>
+
+    <section id="skill" class="kartu skill rv">
+      <h2>Keahlian</h2>
+      <div class="kelompok">
+        <div>
+          <h3>Frontend</h3>
+          <ul>
+            <li>HTML &amp; CSS</li>
+            <li>JavaScript</li>
+            <li>React</li>
+            <li>Tailwind CSS</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>Backend</h3>
+          <ul>
+            <li>Node.js</li>
+            <li>PHP &amp; Laravel</li>
+            <li>MySQL</li>
+            <li>REST API</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>Alat kerja</h3>
+          <ul>
+            <li>Git &amp; GitHub</li>
+            <li>Figma</li>
+            <li>VS Code</li>
+            <li>Optimasi kecepatan</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="kartu pendidikan rv" style="--d:100ms">
+      <h2>Pendidikan</h2>
+      <h3>S1 Teknik Informatika</h3>
+      <div class="tempat">Nama Universitas</div>
+      <p>2019 – 2023</p>
+    </section>
+
+    <section id="kontak" class="kartu kontak rv">
+      <h2>Mari bikin sesuatu yang keren.</h2>
+      <p>Punya proyek atau ingin ngobrol? Kirim pesan saja, saya senang berkenalan.</p>
+      <a class="btn" href="mailto:sinta@email.com">sinta@email.com</a>
+
+      <div class="tautan">
+        <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>© 2026 Sinta</footer>
+</div>
+
+<script>
+/* Muncul saat discroll */
+const rv = document.querySelectorAll('.rv');
+
+const po = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) {
+    e.target.classList.add('tampil');
+    po.unobserve(e.target);
+  }
+}), { threshold: .1 });
+
+rv.forEach(el => po.observe(el));
+
+/* Cahaya dan efek miring kartu mengikuti kursor */
+const miring = matchMedia('(hover:hover) and (pointer:fine)').matches &&
+               !matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+document.querySelectorAll('.kartu').forEach(k => {
+  k.addEventListener('mousemove', e => {
+    const b = k.getBoundingClientRect();
+    const x = e.clientX - b.left;
+    const y = e.clientY - b.top;
+
+    k.style.setProperty('--mx', x + 'px');
+    k.style.setProperty('--my', y + 'px');
+
+    if (miring && b.width < 700) {
+      k.style.setProperty('--ry', ((x / b.width - .5) * 8) + 'deg');
+      k.style.setProperty('--rx', ((.5 - y / b.height) * 8) + 'deg');
+    }
+  });
+
+  k.addEventListener('mouseleave', () => {
+    k.style.setProperty('--rx', '0deg');
+    k.style.setProperty('--ry', '0deg');
+  });
+});
+</script>
+
+</body>
+</html>
